@@ -7,6 +7,7 @@ import type { FileInfo } from '@canvas/shared';
 import { api } from './lib/api';
 import { useBoard } from './hooks/useBoard';
 import { CustomUi } from './components/Canvas';
+import { TooltipProvider } from './components/ui/tooltip';
 
 const shapeUtils = [MarkdownCardUtil];
 
@@ -92,12 +93,13 @@ function App() {
   }, [handleDrop]);
 
   return (
-	  <div className='fixed inset-0'>
-
-    <Tldraw autoFocus hideUi shapeUtils={shapeUtils} onMount={handleMount}>
-      <CustomUi />
-    </Tldraw>
-	  </div>
+    <TooltipProvider delayDuration={300}>
+      <div className='fixed inset-0'>
+        <Tldraw autoFocus hideUi shapeUtils={shapeUtils} onMount={handleMount}>
+          <CustomUi />
+        </Tldraw>
+      </div>
+    </TooltipProvider>
   );
 }
 
