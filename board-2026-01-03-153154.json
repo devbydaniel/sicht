@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "createdAt": "2026-01-03T15:31:46.038Z",
+  "modifiedAt": "2026-01-03T15:38:45.478Z",
+  "name": "Untitled Board",
+  "document": {
+    "store": {}
+  },
+  "extensions": {
+    "folders": [],
+    "fileBindings": [],
+    "ui": {
+      "sidebarWidth": 280,
+      "sidebarCollapsed": false,
+      "lastViewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "settings": {
+      "autoSave": true,
+      "autoSaveInterval": 30000,
+      "theme": "system",
+      "defaultCardWidth": 320,
+      "defaultCardHeight": 400,
+      "snapToGrid": true,
+      "gridSize": 16
+    }
+  }
+}
