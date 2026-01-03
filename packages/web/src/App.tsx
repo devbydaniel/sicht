@@ -5,22 +5,29 @@ import { MarkdownCardUtil } from './shapes/MarkdownCard';
 import type { MarkdownCardShape } from './shapes/MarkdownCard';
 import type { FileInfo } from '@canvas/shared';
 import { api } from './lib/api';
-import { useFileStore } from './stores/fileStore';
+import { useFiles } from './hooks/useFiles';
+import { useBoard } from './hooks/useBoard';
 
 const shapeUtils = [MarkdownCardUtil];
 
 function App() {
   const [editor, setEditor] = useState<Editor | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { folders, filesByFolder, expandedFolders, loadFolders, addFolder, toggleFolder } = useFileStore();
-
-  useEffect(() => {
-    loadFolders();
-  }, [loadFolders]);
+  const { folders, filesByFolder, expandedFolders, addFolder, toggleFolder } = useFiles();
+  const { load: loadBoard } = useBoard();
 
   const handleMount = useCallback((ed: Editor) => {
     setEditor(ed);
-  }, []);
+    loadBoard().then(({ board }) => {
+      if (board?.document?.store && Object.keys(board.document.store).length > 0) {
+        try {
+          ed.store.loadSnapshot(board.document as any);
+        } catch (e) {
+          console.error('Failed to load board:', e);
+        }
+      }
+    });
+  }, [loadBoard]);
 
   const handleDrop = useCallback(async (e: React.DragEvent) => {
     e.preventDefault();
@@ -83,66 +90,39 @@ function App() {
       {/* FAB Button */}
       <button
         onClick={() => setMenuOpen(!menuOpen)}
-        style={{
-          position: 'fixed',
-          bottom: 24,
-          right: 24,
-          width: 56,
-          height: 56,
-          borderRadius: '50%',
-          background: '#14B8A6',
-          color: 'white',
-          border: 'none',
-          cursor: 'pointer',
-          boxShadow: '0 4px 12px rgba(20,184,166,0.4)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: 28,
-          zIndex: 1000,
-          transform: menuOpen ? 'rotate(45deg)' : 'none',
-          transition: 'transform 0.2s',
-        }}
+        className={`fixed bottom-6 right-6 w-14 h-14 rounded-full bg-teal-500 text-white border-none cursor-pointer shadow-fab flex items-center justify-center text-[28px] z-[1000] transition-transform duration-200 ${menuOpen ? 'rotate-45' : ''}`}
       >
         +
       </button>
 
       {/* File Picker Menu */}
       {menuOpen && (
-        <div
-          style={{
-            position: 'fixed',
-            bottom: 88,
-            right: 24,
-            width: 280,
-            maxHeight: 400,
-            background: 'white',
-            borderRadius: 12,
-            boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
-            zIndex: 1001,
-            display: 'flex',
-            flexDirection: 'column',
-            overflow: 'hidden',
-          }}
-        >
-          <div style={{ padding: '12px 16px', borderBottom: '1px solid #eee', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="fixed bottom-[88px] right-6 w-[280px] max-h-[400px] bg-white rounded-xl shadow-menu z-[1001] flex flex-col overflow-hidden">
+          <div className="px-4 py-3 border-b border-gray-200 flex justify-between items-center">
             <strong>Files</strong>
-            <button onClick={handleAddFolder} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18 }}>+</button>
+            <button
+              onClick={handleAddFolder}
+              className="bg-transparent border-none cursor-pointer text-lg"
+            >
+              +
+            </button>
           </div>
-          <div style={{ flex: 1, overflowY: 'auto', padding: 8 }}>
+          <div className="flex-1 overflow-y-auto p-2">
             {folders.length === 0 ? (
-              <div style={{ padding: 16, textAlign: 'center', color: '#888' }}>No folders. Click + to add.</div>
+              <div className="p-4 text-center text-gray-500">
+                No folders. Click + to add.
+              </div>
             ) : (
               folders.map((folder) => (
-                <div key={folder.id} style={{ marginBottom: 8 }}>
+                <div key={folder.id} className="mb-2">
                   <div
                     onClick={() => toggleFolder(folder.id)}
-                    style={{ padding: '8px 12px', cursor: 'pointer', background: '#f5f5f5', borderRadius: 6, fontWeight: 500 }}
+                    className="px-3 py-2 cursor-pointer bg-gray-100 rounded-md font-medium"
                   >
                     {expandedFolders.has(folder.id) ? '▼' : '▶'} {folder.name}
                   </div>
                   {expandedFolders.has(folder.id) && (
-                    <div style={{ paddingLeft: 16 }}>
+                    <div className="pl-4">
                       {(filesByFolder[folder.id] || []).map((file) => (
                         <div
                           key={file.id}
@@ -150,9 +130,7 @@ function App() {
                           onDragStart={(e) => {
                             e.dataTransfer.setData('application/json', JSON.stringify({ type: 'markdown-file', file }));
                           }}
-                          style={{ padding: '6px 12px', cursor: 'grab', borderRadius: 4 }}
-                          onMouseOver={(e) => (e.currentTarget.style.background = '#eee')}
-                          onMouseOut={(e) => (e.currentTarget.style.background = 'transparent')}
+                          className="px-3 py-1.5 cursor-grab rounded hover:bg-gray-200"
                         >
                           {file.name}
                         </div>

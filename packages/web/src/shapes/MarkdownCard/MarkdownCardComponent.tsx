@@ -2,7 +2,6 @@ import React, { useCallback, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { MarkdownCardShape } from './MarkdownCardShape';
-import './MarkdownCard.css';
 
 interface Props {
   shape: MarkdownCardShape;
@@ -26,15 +25,20 @@ export function MarkdownCardComponent({ shape, onToggleCollapse }: Props) {
   }, [onToggleCollapse]);
 
   return (
-    <div className="markdown-card" onPointerDown={handlePointerDown}>
+    <div
+      className="w-full h-full flex flex-col bg-white rounded-lg shadow-card overflow-hidden"
+      onPointerDown={handlePointerDown}
+    >
       <div
-        className="markdown-card-header"
+        className="flex items-center justify-between px-3.5 py-2.5 text-white cursor-pointer min-h-[40px]"
         style={{ backgroundColor: props.headerColor }}
         onDoubleClick={handleDoubleClick}
       >
-        <span className="markdown-card-title">{props.fileName}</span>
+        <span className="text-sm font-semibold overflow-hidden text-ellipsis whitespace-nowrap flex-1">
+          {props.fileName}
+        </span>
         <button
-          className="markdown-card-collapse-btn"
+          className="bg-transparent border-none text-white cursor-pointer px-2 py-1 text-xs opacity-80 hover:opacity-100 transition-opacity"
           onClick={(e) => {
             e.stopPropagation();
             onToggleCollapse();
@@ -45,7 +49,10 @@ export function MarkdownCardComponent({ shape, onToggleCollapse }: Props) {
       </div>
 
       {!props.collapsed && (
-        <div ref={contentRef} className="markdown-card-content">
+        <div
+          ref={contentRef}
+          className="flex-1 p-4 overflow-y-auto text-sm leading-relaxed text-gray-800 prose prose-sm max-w-none prose-headings:mt-0 prose-headings:mb-3 prose-headings:font-semibold prose-p:my-0 prose-p:mb-3 prose-a:text-teal-500 prose-a:no-underline hover:prose-a:underline prose-pre:bg-zinc-100 prose-code:bg-zinc-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-[0.9em] prose-code:before:content-none prose-code:after:content-none"
+        >
           <ReactMarkdown remarkPlugins={[remarkGfm]}>
             {props.content}
           </ReactMarkdown>
