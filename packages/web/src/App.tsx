@@ -1,27 +1,41 @@
 import { useState, useCallback, useEffect } from 'react';
-import { Tldraw, Editor, createShapeId } from 'tldraw';
+import { Tldraw, Editor, createShapeId, Box } from 'tldraw';
 import 'tldraw/tldraw.css';
 import { MarkdownCardUtil } from './shapes/MarkdownCard';
 import type { MarkdownCardShape } from './shapes/MarkdownCard';
 import type { FileInfo } from '@canvas/shared';
 import { api } from './lib/api';
-import { useFiles } from './hooks/useFiles';
 import { useBoard } from './hooks/useBoard';
+import { CustomUi } from './components/Canvas';
 
 const shapeUtils = [MarkdownCardUtil];
 
+// Force viewport bounds update to fix initial culling issues
+function updateEditorBounds(ed: Editor) {
+  const container = ed.getContainer();
+  const rect = container.getBoundingClientRect();
+  const bounds = new Box(rect.x, rect.y, Math.max(rect.width, 1), Math.max(rect.height, 1));
+  ed.updateViewportScreenBounds(bounds);
+}
+
 function App() {
   const [editor, setEditor] = useState<Editor | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { folders, filesByFolder, expandedFolders, addFolder, toggleFolder } = useFiles();
   const { load: loadBoard } = useBoard();
 
   const handleMount = useCallback((ed: Editor) => {
     setEditor(ed);
+
+    // Focus the editor so it receives wheel events immediately
+    ed.getContainer().focus();
+
+    // Fix initial viewport bounds
+    setTimeout(() => updateEditorBounds(ed), 0);
+
     loadBoard().then(({ board }) => {
       if (board?.document?.store && Object.keys(board.document.store).length > 0) {
         try {
           ed.store.loadSnapshot(board.document as any);
+          setTimeout(() => updateEditorBounds(ed), 0);
         } catch (e) {
           console.error('Failed to load board:', e);
         }
@@ -66,11 +80,6 @@ function App() {
     }
   }, [editor]);
 
-  const handleAddFolder = async () => {
-    const path = prompt('Enter folder path:');
-    if (path) await addFolder(path);
-  };
-
   // Global drop handler
   useEffect(() => {
     const onDragOver = (e: DragEvent) => e.preventDefault();
@@ -84,66 +93,12 @@ function App() {
   }, [handleDrop]);
 
   return (
-    <>
-      <Tldraw shapeUtils={shapeUtils} onMount={handleMount} />
+	  <div className='fixed inset-0'>
 
-      {/* FAB Button */}
-      <button
-        onClick={() => setMenuOpen(!menuOpen)}
-        className={`fixed bottom-6 right-6 w-14 h-14 rounded-full bg-teal-500 text-white border-none cursor-pointer shadow-fab flex items-center justify-center text-[28px] z-[1000] transition-transform duration-200 ${menuOpen ? 'rotate-45' : ''}`}
-      >
-        +
-      </button>
-
-      {/* File Picker Menu */}
-      {menuOpen && (
-        <div className="fixed bottom-[88px] right-6 w-[280px] max-h-[400px] bg-white rounded-xl shadow-menu z-[1001] flex flex-col overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-200 flex justify-between items-center">
-            <strong>Files</strong>
-            <button
-              onClick={handleAddFolder}
-              className="bg-transparent border-none cursor-pointer text-lg"
-            >
-              +
-            </button>
-          </div>
-          <div className="flex-1 overflow-y-auto p-2">
-            {folders.length === 0 ? (
-              <div className="p-4 text-center text-gray-500">
-                No folders. Click + to add.
-              </div>
-            ) : (
-              folders.map((folder) => (
-                <div key={folder.id} className="mb-2">
-                  <div
-                    onClick={() => toggleFolder(folder.id)}
-                    className="px-3 py-2 cursor-pointer bg-gray-100 rounded-md font-medium"
-                  >
-                    {expandedFolders.has(folder.id) ? '▼' : '▶'} {folder.name}
-                  </div>
-                  {expandedFolders.has(folder.id) && (
-                    <div className="pl-4">
-                      {(filesByFolder[folder.id] || []).map((file) => (
-                        <div
-                          key={file.id}
-                          draggable
-                          onDragStart={(e) => {
-                            e.dataTransfer.setData('application/json', JSON.stringify({ type: 'markdown-file', file }));
-                          }}
-                          className="px-3 py-1.5 cursor-grab rounded hover:bg-gray-200"
-                        >
-                          {file.name}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-      )}
-    </>
+    <Tldraw hideUi shapeUtils={shapeUtils} onMount={handleMount}>
+      <CustomUi />
+    </Tldraw>
+	  </div>
   );
 }
 
