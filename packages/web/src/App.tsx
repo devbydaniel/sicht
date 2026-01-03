@@ -10,7 +10,7 @@ import { CustomUi } from './components/Canvas';
 
 const shapeUtils = [MarkdownCardUtil];
 
-// Force viewport bounds update to fix initial culling issues
+// Fix initial viewport bounds to prevent shape culling issues
 function updateEditorBounds(ed: Editor) {
   const container = ed.getContainer();
   const rect = container.getBoundingClientRect();
@@ -25,21 +25,20 @@ function App() {
   const handleMount = useCallback((ed: Editor) => {
     setEditor(ed);
 
-    // Focus the editor so it receives wheel events immediately
-    ed.getContainer().focus();
-
-    // Fix initial viewport bounds
-    setTimeout(() => updateEditorBounds(ed), 0);
-
     loadBoard().then(({ board }) => {
       if (board?.document?.store && Object.keys(board.document.store).length > 0) {
         try {
           ed.store.loadSnapshot(board.document as any);
-          setTimeout(() => updateEditorBounds(ed), 0);
         } catch (e) {
           console.error('Failed to load board:', e);
         }
       }
+      // Fix viewport bounds and focus after loading snapshot
+      // (loadSnapshot resets both the viewport bounds and focus state)
+      setTimeout(() => {
+        updateEditorBounds(ed);
+        ed.focus();
+      }, 0);
     });
   }, [loadBoard]);
 
@@ -95,7 +94,7 @@ function App() {
   return (
 	  <div className='fixed inset-0'>
 
-    <Tldraw hideUi shapeUtils={shapeUtils} onMount={handleMount}>
+    <Tldraw autoFocus hideUi shapeUtils={shapeUtils} onMount={handleMount}>
       <CustomUi />
     </Tldraw>
 	  </div>
