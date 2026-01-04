@@ -10,7 +10,7 @@ import type {
   ConfigResponse,
   CreateBoardRequest,
   CreateBoardResponse,
-} from '@canvas/shared';
+} from '@sicht/shared';
 
 const API_BASE = '/api';
 

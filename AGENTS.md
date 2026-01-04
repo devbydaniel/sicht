@@ -1,11 +1,11 @@
-# Canvas - AI Agent Guide
+# Sicht - AI Agent Guide
 
 ## Build Order
 ```bash
 npm install
-npm run build -w @canvas/shared   # Must be first
-npm run build -w @canvas/web      # Second (outputs to packages/web/dist)
-npm run build -w @canvas/cli      # Last (copies web/dist into cli/dist/web)
+npm run build -w @sicht/shared   # Must be first
+npm run build -w @sicht/web      # Second (outputs to packages/web/dist)
+npm run build -w @sicht/cli      # Last (copies web/dist into cli/dist/web)
 ```
 
 ## Run

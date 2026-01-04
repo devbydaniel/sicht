@@ -3,7 +3,7 @@ import { Tldraw, Editor, createShapeId, Box } from 'tldraw';
 import 'tldraw/tldraw.css';
 import { MarkdownCardUtil } from './shapes/MarkdownCard';
 import type { MarkdownCardShape } from './shapes/MarkdownCard';
-import type { FileInfo } from '@canvas/shared';
+import type { FileInfo } from '@sicht/shared';
 import { api } from './lib/api';
 import { useBoard } from './hooks/useBoard';
 import { CustomUi } from './components/Canvas';

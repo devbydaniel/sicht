@@ -1,9 +1,9 @@
 {
-  "name": "@canvas/cli",
+  "name": "@sicht/cli",
   "version": "1.0.0",
   "type": "module",
   "bin": {
-    "canvas": "./dist/index.js"
+    "sicht": "./dist/index.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@canvas/shared": "*",
+    "@sicht/shared": "*",
     "commander": "^12.1.0",
     "express": "^4.21.0",
     "fs-extra": "^11.2.0",

@@ -1,5 +1,5 @@
 {
-  "name": "canvas",
+  "name": "sicht",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -7,8 +7,8 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev --workspace=@canvas/cli",
-    "build": "npm run build -w @canvas/shared && npm run build -w @canvas/web && npm run build -w @canvas/cli",
+    "dev": "npm run dev --workspace=@sicht/cli",
+    "build": "npm run build -w @sicht/shared && npm run build -w @sicht/web && npm run build -w @sicht/cli",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {

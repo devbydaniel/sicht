@@ -2,7 +2,7 @@ import path from 'path';
 import fs from 'fs-extra';
 import open from 'open';
 import { createServer } from '../server.js';
-import { createEmptyBoard } from '@canvas/shared';
+import { createEmptyBoard } from '@sicht/shared';
 
 interface OpenOptions {
   folder?: string;
@@ -70,7 +70,7 @@ export async function openCommand(
   // Start server
   const server = await createServer(config);
 
-  console.log(`\n  Canvas is running at http://localhost:${port}\n`);
+  console.log(`\n  Sicht is running at http://localhost:${port}\n`);
 
   // Open browser
   if (options.browser) {

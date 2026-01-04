@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import type { FolderInfo, FileInfo } from '@canvas/shared';
+import type { FolderInfo, FileInfo } from '@sicht/shared';
 import { api } from '../lib/api';
 
 export function useFiles() {

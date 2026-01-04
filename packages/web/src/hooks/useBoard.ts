@@ -1,5 +1,5 @@
-import type { BoardFile } from '@canvas/shared';
-import { createEmptyBoard } from '@canvas/shared';
+import type { BoardFile } from '@sicht/shared';
+import { createEmptyBoard } from '@sicht/shared';
 import { api } from '../lib/api';
 
 // Module-level state shared across all hook instances

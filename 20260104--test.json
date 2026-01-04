@@ -1,0 +1,108 @@
+{
+  "version": "1.0",
+  "createdAt": "2026-01-04T14:47:45.227Z",
+  "modifiedAt": "2026-01-04T14:47:45.227Z",
+  "document": {
+    "store": {
+      "document:document": {
+        "gridSize": 10,
+        "name": "",
+        "meta": {},
+        "id": "document:document",
+        "typeName": "document"
+      },
+      "page:page": {
+        "meta": {},
+        "id": "page:page",
+        "name": "Page 1",
+        "index": "a1",
+        "typeName": "page"
+      },
+      "shape:wIyikDy9IFDwfNoZOogzA": {
+        "x": 532.74609375,
+        "y": 158.09765625,
+        "rotation": 0,
+        "isLocked": false,
+        "opacity": 1,
+        "meta": {},
+        "id": "shape:wIyikDy9IFDwfNoZOogzA",
+        "type": "geo",
+        "props": {
+          "w": 200,
+          "h": 200,
+          "geo": "rectangle",
+          "color": "black",
+          "labelColor": "black",
+          "fill": "none",
+          "dash": "draw",
+          "size": "m",
+          "font": "draw",
+          "text": "Test!!",
+          "align": "middle",
+          "verticalAlign": "middle",
+          "growY": 0,
+          "url": "",
+          "scale": 1
+        },
+        "parentId": "page:page",
+        "index": "a1",
+        "typeName": "shape"
+      }
+    },
+    "schema": {
+      "schemaVersion": 2,
+      "sequences": {
+        "com.tldraw.store": 4,
+        "com.tldraw.asset": 1,
+        "com.tldraw.camera": 1,
+        "com.tldraw.document": 2,
+        "com.tldraw.instance": 25,
+        "com.tldraw.instance_page_state": 5,
+        "com.tldraw.page": 1,
+        "com.tldraw.instance_presence": 5,
+        "com.tldraw.pointer": 1,
+        "com.tldraw.shape": 4,
+        "com.tldraw.asset.bookmark": 2,
+        "com.tldraw.asset.image": 5,
+        "com.tldraw.asset.video": 5,
+        "com.tldraw.shape.group": 0,
+        "com.tldraw.shape.text": 2,
+        "com.tldraw.shape.bookmark": 2,
+        "com.tldraw.shape.draw": 2,
+        "com.tldraw.shape.geo": 9,
+        "com.tldraw.shape.note": 7,
+        "com.tldraw.shape.line": 5,
+        "com.tldraw.shape.frame": 0,
+        "com.tldraw.shape.arrow": 5,
+        "com.tldraw.shape.highlight": 1,
+        "com.tldraw.shape.embed": 4,
+        "com.tldraw.shape.image": 4,
+        "com.tldraw.shape.video": 2,
+        "com.tldraw.shape.markdown-card": 0,
+        "com.tldraw.binding.arrow": 0
+      }
+    }
+  },
+  "extensions": {
+    "folders": [],
+    "fileBindings": [],
+    "ui": {
+      "sidebarWidth": 280,
+      "sidebarCollapsed": false,
+      "lastViewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "settings": {
+      "autoSave": true,
+      "autoSaveInterval": 30000,
+      "theme": "system",
+      "defaultCardWidth": 320,
+      "defaultCardHeight": 400,
+      "snapToGrid": true,
+      "gridSize": 16
+    }
+  }
+}

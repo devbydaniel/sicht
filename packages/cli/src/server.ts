@@ -19,8 +19,8 @@ import type {
   ConfigResponse,
   CreateBoardRequest,
   CreateBoardResponse,
-} from '@canvas/shared';
-import { createEmptyBoard } from '@canvas/shared';
+} from '@sicht/shared';
+import { createEmptyBoard } from '@sicht/shared';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -332,7 +332,7 @@ export async function createServer(config: ServerConfig) {
         <!DOCTYPE html>
         <html>
           <head>
-            <title>Canvas</title>
+            <title>Sicht</title>
             <style>
               body { font-family: system-ui; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #1a1a2e; color: #eee; }
               .container { text-align: center; }
@@ -343,7 +343,7 @@ export async function createServer(config: ServerConfig) {
           </head>
           <body>
             <div class="container">
-              <h1>Canvas Server Running</h1>
+              <h1>Sicht Server Running</h1>
               <p>Web app not built yet. Run <code>npm run build</code> in packages/web first.</p>
               <p>API available at <code>/api/*</code></p>
             </div>
