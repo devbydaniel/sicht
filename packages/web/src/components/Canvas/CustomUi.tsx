@@ -1,5 +1,5 @@
 import { track, useEditor } from 'tldraw'
-import { FolderOpen, MoveRight, ChevronDown, ChevronRight, FolderPlus, MousePointer2 } from 'lucide-react'
+import { FilePlus, MoveRight, ChevronDown, ChevronRight, FolderPlus, MousePointer2, Square, StickyNote } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -52,6 +52,36 @@ export const CustomUi = track(() => {
           <TooltipContent side="top">Arrow</TooltipContent>
         </Tooltip>
 
+        {/* Square Tool */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant={currentTool === 'geo' ? 'secondary' : 'ghost'}
+              size="icon"
+              className="h-9 w-9 rounded-full"
+              onClick={() => editor.setCurrentTool('geo')}
+            >
+              <Square className="h-4 w-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="top">Square</TooltipContent>
+        </Tooltip>
+
+        {/* Sticky Note Tool */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant={currentTool === 'note' ? 'secondary' : 'ghost'}
+              size="icon"
+              className="h-9 w-9 rounded-full"
+              onClick={() => editor.setCurrentTool('note')}
+            >
+              <StickyNote className="h-4 w-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="top">Sticky Note</TooltipContent>
+        </Tooltip>
+
         {/* Divider */}
         <div className="w-px h-6 bg-border mx-1" />
 
@@ -65,7 +95,7 @@ export const CustomUi = track(() => {
                   size="icon"
                   className="h-9 w-9 rounded-full"
                 >
-                  <FolderOpen className="h-4 w-4" />
+                  <FilePlus className="h-4 w-4" />
                 </Button>
               </PopoverTrigger>
             </TooltipTrigger>
