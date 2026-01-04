@@ -1,27 +1,41 @@
 import { track, useEditor } from 'tldraw'
-import { FilePlus, MoveRight, ChevronDown, ChevronRight, FolderPlus, MousePointer2, Square, StickyNote } from 'lucide-react'
+import { FilePlus, Save, MoveRight, ChevronDown, ChevronRight, FolderPlus, MousePointer2, Square, StickyNote } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useFiles } from '@/hooks/useFiles'
+import { useBoard } from '@/hooks/useBoard'
 import { useState } from 'react'
 
 export const CustomUi = track(() => {
   const editor = useEditor()
   const [open, setOpen] = useState(false)
   const { folders, filesByFolder, expandedFolders, addFolder, toggleFolder } = useFiles()
+  const { save, create, getBoardPath } = useBoard()
 
   const handleAddFolder = async () => {
     const path = prompt('Enter folder path:')
     if (path) await addFolder(path)
   }
 
+  const handleSave = async () => {
+    const document = editor.store.getSnapshot()
+    const boardPath = getBoardPath()
+
+    if (boardPath) {
+      await save(document)
+    } else {
+      const name = prompt('Enter board name:')
+      if (name) await create(document, name)
+    }
+  }
+
   const currentTool = editor.getCurrentToolId()
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-1000">
-      <div className="flex items-center gap-1 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border rounded-full shadow-lg px-2 py-1.5">
+      <div className="flex items-center gap-1 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80 border rounded-full shadow-lg px-2 py-1.5">
         {/* Select Tool */}
         <Tooltip>
           <TooltipTrigger asChild>
@@ -108,7 +122,7 @@ export const CustomUi = track(() => {
                 <FolderPlus className="h-4 w-4" />
               </Button>
             </div>
-            <ScrollArea className="h-[300px]">
+            <ScrollArea className="h-75">
               <div className="p-2">
                 {folders.length === 0 ? (
                   <div className="p-4 text-center text-muted-foreground">
@@ -154,6 +168,21 @@ export const CustomUi = track(() => {
             </ScrollArea>
           </PopoverContent>
         </Popover>
+
+        {/* Save Button */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-9 w-9 rounded-full"
+              onClick={handleSave}
+            >
+              <Save className="h-4 w-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="top">Save</TooltipContent>
+        </Tooltip>
       </div>
     </div>
   )

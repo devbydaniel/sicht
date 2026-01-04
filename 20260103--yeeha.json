@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "createdAt": "2026-01-03T15:50:23.208Z",
-  "modifiedAt": "2026-01-03T16:34:36.733Z",
+  "modifiedAt": "2026-01-04T14:46:15.971Z",
   "name": "Untitled Board",
   "document": {
     "store": {
@@ -211,8 +211,8 @@
         "typeName": "binding"
       },
       "shape:O92K1VYjhRvtNcYW-QesV": {
-        "x": 1241.125655078125,
-        "y": 687.19921875,
+        "x": 1074.094405078125,
+        "y": 373.34765625,
         "rotation": 0,
         "isLocked": false,
         "opacity": 1,
@@ -280,6 +280,98 @@
         "parentId": "page:page",
         "index": "a6",
         "typeName": "shape"
+      },
+      "shape:8XggXkDlIKxOUmg0KmquQ": {
+        "x": 757.72265625,
+        "y": 3.1875,
+        "rotation": 0,
+        "isLocked": false,
+        "opacity": 1,
+        "meta": {},
+        "id": "shape:8XggXkDlIKxOUmg0KmquQ",
+        "type": "markdown-card",
+        "props": {
+          "fileId": "1f6a89e1",
+          "filePath": "/Users/daniel/dev/dbd/canvas/test-notes/theory-of-constraints.md",
+          "fileName": "theory-of-constraints",
+          "content": "# Theory of Constraints\n\nThe **Theory of Constraints (TOC)** is a management philosophy introduced by Dr. Eliyahu M. Goldratt in his book \"The Goal.\"\n\n## Core Concept\n\nEvery system has at least one constraint that limits its ability to achieve its goal. The constraint is like a chain's weakest link.\n\n## Five Focusing Steps\n\n1. **Identify** the constraint\n2. **Exploit** the constraint (make the most of it)\n3. **Subordinate** everything else to the constraint\n4. **Elevate** the constraint (add capacity if needed)\n5. **Repeat** - don't let inertia become the constraint\n\n## Key Insights\n\n> \"A chain is no stronger than its weakest link\"\n\n- Focus on the bottleneck\n- Local optimization rarely leads to global optimization\n- Throughput is king\n\n## Applications\n\n- Manufacturing\n- Project management (Critical Chain)\n- Software development\n- Sales and marketing\n",
+          "w": 320,
+          "h": 400,
+          "collapsed": false,
+          "headerColor": "#14B8A6"
+        },
+        "parentId": "page:page",
+        "index": "a7",
+        "typeName": "shape"
+      },
+      "shape:e3xtjpvJqW7S71TO7A5MO": {
+        "x": 719.2108988055218,
+        "y": 225.93156026905757,
+        "rotation": 0,
+        "isLocked": false,
+        "opacity": 1,
+        "meta": {},
+        "id": "shape:e3xtjpvJqW7S71TO7A5MO",
+        "type": "arrow",
+        "props": {
+          "dash": "draw",
+          "size": "m",
+          "fill": "none",
+          "color": "black",
+          "labelColor": "black",
+          "bend": 0,
+          "start": {
+            "x": 28.961076622547353,
+            "y": -22.120576929491733
+          },
+          "end": {
+            "x": -49.434740039525195,
+            "y": 65.83553850439392
+          },
+          "arrowheadStart": "none",
+          "arrowheadEnd": "arrow",
+          "text": "",
+          "labelPosition": 0.5,
+          "font": "draw",
+          "scale": 1
+        },
+        "parentId": "page:page",
+        "index": "a8",
+        "typeName": "shape"
+      },
+      "binding:7mP_TEPVlkmUWzWgSWErX": {
+        "meta": {},
+        "id": "binding:7mP_TEPVlkmUWzWgSWErX",
+        "type": "arrow",
+        "fromId": "shape:e3xtjpvJqW7S71TO7A5MO",
+        "toId": "shape:YFNF-esuDLKxYWkRix1Gu",
+        "props": {
+          "isPrecise": false,
+          "isExact": false,
+          "normalizedAnchor": {
+            "x": 0.8766327675151474,
+            "y": 0.20612958281290483
+          },
+          "terminal": "end"
+        },
+        "typeName": "binding"
+      },
+      "binding:NAh0qD0sJB3VJUpAZSl8e": {
+        "meta": {},
+        "id": "binding:NAh0qD0sJB3VJUpAZSl8e",
+        "type": "arrow",
+        "fromId": "shape:e3xtjpvJqW7S71TO7A5MO",
+        "toId": "shape:8XggXkDlIKxOUmg0KmquQ",
+        "props": {
+          "isPrecise": true,
+          "isExact": false,
+          "normalizedAnchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "terminal": "start"
+        },
+        "typeName": "binding"
       }
     },
     "schema": {
